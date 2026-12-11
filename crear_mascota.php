@@ -67,6 +67,10 @@ if (isset($_FILES["imagen"]) && $_FILES["imagen"]["error"] === UPLOAD_ERR_OK) {
         exit;
     }
 
+    if (!is_dir(__DIR__ . "/uploads")) {
+        mkdir(__DIR__ . "/uploads", 0777, true);
+    }
+
     $nombreArchivo = uniqid("mascota_") . "." . $extension;
     $destino = __DIR__ . "/uploads/" . $nombreArchivo;
 
